@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d4b91">
+<title>Purrfect Savings</title>
+<style>
+:root{--bg:#f7f3fb;--card:#fff;--ink:#30263b;--muted:#82768f;--purple:#75539b;--deep:#51376f;--lav:#eee5f7;--pink:#f8e8f1;--line:#eee7f3;--gold:#e7c77a;--shadow:0 12px 35px #49335d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 38px}
+header{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 22px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:-.4px}.logo{width:42px;height:42px;border-radius:15px;background:var(--lav);display:grid;place-items:center;font-size:24px}
+.eyebrow{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:28px;line-height:1.12;letter-spacing:-1px;margin:5px 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:19px;box-shadow:var(--shadow);margin-bottom:15px}
+.hero{background:linear-gradient(135deg,#f0e7fa,#fbf0f6);position:relative;overflow:hidden;padding:20px}
+.hero:after{content:"🐾";position:absolute;right:17px;top:17px;font-size:36px;opacity:.25}
+.hero h2{font-size:16px;margin:0 0 5px}.big{font-size:34px;font-weight:900;letter-spacing:-1.5px;margin:5px 0}.muted{color:var(--muted);font-size:12px}
+.progress{height:9px;border-radius:99px;background:#e8deef;overflow:hidden;margin:13px 0 7px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#9878b9,#d69abd);border-radius:99px;width:0}
+.stats{display:flex;justify-content:space-between;gap:12px;margin-top:14px}.stat{flex:1}.stat strong{display:block;font-size:16px}.stat small{color:var(--muted);font-size:11px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 10px}.section-title h3{font-size:16px;margin:0}.pill{border:0;background:var(--lav);color:var(--deep);font-size:11px;font-weight:800;border-radius:99px;padding:7px 10px}
+.wheel-wrap{display:grid;place-items:center;padding:8px 0 2px}.wheel-box{position:relative;width:min(76vw,300px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block}.pointer{position:absolute;top:-3px;left:50%;transform:translateX(-50%);font-size:24px;color:var(--deep);z-index:2;text-shadow:0 2px white}
+.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;background:#fff;border:6px solid #f2eaf7;box-shadow:0 3px 10px #35204420;display:grid;place-items:center;font-size:23px}
+.btn{width:100%;border:0;border-radius:15px;padding:14px 16px;background:var(--purple);color:white;font-size:14px;font-weight:800;box-shadow:0 7px 16px #75539b30;cursor:pointer}
+.btn:active{transform:scale(.99)}.btn.secondary{background:var(--lav);color:var(--deep);box-shadow:none}.btn:disabled{opacity:.5}
+.result{background:#f8f3fb;border-radius:15px;padding:12px;text-align:center;margin:10px 0;color:var(--deep);font-weight:800;min-height:44px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+input[type=time],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fcfaff;color:var(--ink);font:inherit}
+.toggleline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.switch{appearance:none;width:44px;height:26px;border-radius:99px;background:#d8cddd;position:relative;cursor:pointer;flex:none}.switch:checked{background:var(--purple)}.switch:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch:checked:before{left:21px}
+.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
+.amount-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.amount{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 2px;font-size:11px;font-weight:800;color:var(--ink);cursor:pointer}
+.amount.done{background:#eee8f2;color:#a69bac;text-decoration:line-through;border-color:transparent}
+.amount.selected{outline:2px solid var(--purple);background:#f3ecfa}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:#9b8fa4;font-size:11px;padding:15px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#352744;color:#fff;padding:11px 16px;border-radius:99px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:5;max-width:90%;text-align:center}
+@media(min-width:520px){.app{padding-top:30px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><div class="logo">🐈‍⬛</div><div><div class="eyebrow">your little money ritual</div>Purrfect Savings</div></div><div style="font-size:22px">💜</div></header>
+<section class="hero card">
+ <div class="eyebrow">365-day savings challenge</div>
+ <h1>A little saved,<br> a lot to purr about.</h1>
+ <div class="sub">Spin for a number, save that amount, then mark the day complete.</div>
+ <div class="stats">
+  <div class="stat"><strong id="savedTotal">₱0</strong><small>Total saved</small></div>
+  <div class="stat"><strong id="doneCount">0 / 365</strong><small>Days completed</small></div>
+ </div>
+ <div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText">Your savings journey starts here 🐾</div>
+</section>
+<div class="section-title"><h3>Today's lucky amount</h3><span class="pill">MEOW-MENT OF THE DAY</span></div>
+<section class="card">
+ <div class="wheel-wrap"><div class="wheel-box"><div class="pointer">▼</div><canvas id="wheel" width="600" height="600"></canvas><div class="wheel-center">🐾</div></div></div>
+ <div class="result" id="result">Tap spin to pick your savings amount.</div>
+ <button class="btn" id="spin">✨ Spin the wheel</button>
+ <div class="actions"><button class="btn secondary" id="savePick">Mark as saved</button><button class="btn secondary" id="clearPick">Clear pick</button></div>
+ <div class="note">Each amount from ₱1 to ₱365 can be completed once. Your picked amount stays here until you save it or choose another.</div>
+</section>
+<div class="section-title"><h3>Your savings tracker</h3><span class="pill" id="remaining">365 left</span></div>
+<section class="card">
+ <div class="row"><div><div class="eyebrow">Find an amount</div><input id="findAmount" type="number" min="1" max="365" placeholder="Enter ₱ amount"></div><div style="padding-top:18px"><button class="btn secondary" id="markManual">Mark saved</button></div></div>
+ <div class="amount-grid" id="amountGrid"></div>
+ <div class="note">Tap a number to select it. Completed amounts are crossed off. You can tap a completed amount to undo it.</div>
+</section>
+<div class="section-title"><h3>Reminder schedule</h3><span class="pill">DAILY PAW-SITIVITY</span></div>
+<section class="card">
+ <div class="eyebrow">A gentle nudge from your cat</div>
+ <h2 style="font-size:18px;margin:5px 0">Time to feed your savings jar 🐱</h2>
+ <div class="sub">Choose when you'd like a daily reminder to put money aside.</div>
+ <div style="margin-top:15px"><label class="eyebrow" for="reminderTime">Reminder time</label><input type="time" id="reminderTime" value="19:00" style="margin-top:7px"></div>
+ <div class="toggleline"><div><strong style="font-size:13px">Daily reminder</strong><div class="muted">Show a notification at your chosen time</div></div><input class="switch" type="checkbox" id="reminderOn"></div>
+ <button class="btn" id="enableReminder" style="margin-top:15px">Save reminder settings</button>
+ <div class="note" id="reminderStatus">Reminder is off. Allow notifications when your browser asks.</div>
+ <div class="note">Note: browser reminders work while this app is open. For dependable reminders when the app is fully closed, this needs to be packaged with a native Android alarm/notification feature.</div>
+</section>
+<footer>Made with purrs, purple & a little progress. 💜</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), peso=n=>'₱'+Number(n).toLocaleString('en-PH');
+let done=new Set(JSON.parse(localStorage.getItem('purr_done')||'[]'));
+let picked=null, spinning=false, reminderTimer=null;
+const colors=['#eadcf6','#f7e4ef','#f8edc9','#e4e9d8','#e8ddf1','#f5dce6','#f4e7d3'];
+function persist(){localStorage.setItem('purr_done',JSON.stringify([...done]));render()}
+function total(){return [...done].reduce((a,b)=>a+Number(b),0)}
+function render(){
+ $('savedTotal').textContent=peso(total());$('doneCount').textContent=`${done.size} / 365`;
+ $('progressBar').style.width=(done.size/365*100)+'%';$('progressText').textContent=done.size?`${Math.round(done.size/365*100)}% of your challenge completed. Keep going! 🐾`:'Your savings journey starts here 🐾';
+ $('remaining').textContent=(365-done.size)+' left';
+ const grid=$('amountGrid');grid.innerHTML='';
+ for(let i=1;i<=365;i++){let b=document.createElement('button');b.className='amount'+(done.has(i)?' done':'')+(picked===i?' selected':'');b.textContent=i;b.title=peso(i);b.onclick=()=>{if(done.has(i)){done.delete(i);persist();toast('Amount added back to your challenge.')}else{picked=i;updatePick();render()}};grid.appendChild(b)}
+}
+function updatePick(){ $('result').textContent=picked?`Your lucky amount is ${peso(picked)}. Save it, then mark it complete!`:'Tap spin to pick your savings amount.';$('savePick').disabled=!picked||done.has(picked)}
+function drawWheel(){
+ const c=$('wheel'),ctx=c.getContext('2d'),cx=300,cy=300,r=270,n=365;
+ ctx.clearRect(0,0,600,600);
+ for(let i=0;i<n;i++){
+   const a=-Math.PI/2+i*2*Math.PI/n;
+   ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+2*Math.PI/n);ctx.closePath();
+   ctx.fillStyle=colors[i%colors.length];ctx.fill();
+   ctx.strokeStyle='#fff';ctx.lineWidth=.65;ctx.stroke();
+ }
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
+}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function spin(){
+ if(spinning)return;let available=[];for(let i=1;i<=365;i++)if(!done.has(i))available.push(i);
+ if(!available.length){toast('You completed all 365 amounts! Amazing!');return}
+ spinning=true;$('spin').disabled=true;
+ const pick=available[Math.floor(Math.random()*available.length)];
+ const duration=2600,start=performance.now(),turns=5+Math.random()*4;
+ function frame(now){let p=Math.min((now-start)/duration,1),ease=1-Math.pow(1-p,4);$('wheel').style.transform=`rotate(${ease*turns*360}deg)`;if(p<1)requestAnimationFrame(frame);else{picked=pick;spinning=false;$('spin').disabled=false;updatePick();render();toast('The wheel picked '+peso(pick)+'!')}}
+ requestAnimationFrame(frame)
+}
+$('spin').onclick=spin;
+$('savePick').onclick=()=>{if(!picked||done.has(picked))return;done.add(picked);let v=picked;picked=null;persist();updatePick();toast(peso(v)+' saved. Proud of you! 💜')};
+$('clearPick').onclick=()=>{picked=null;updatePick();render()};
+$('markManual').onclick=()=>{let v=Number($('findAmount').value);if(!Number.isInteger(v)||v<1||v>365){toast('Enter an amount from 1 to 365.');return}if(done.has(v)){toast('That amount is already completed.');return}done.add(v);$('findAmount').value='';persist();toast(peso(v)+' marked as saved!')};
+function checkReminder(){if(!$('reminderOn').checked)return;let [h,m]=$('reminderTime').value.split(':').map(Number);let now=new Date();if(now.getHours()===h&&now.getMinutes()===m&&now.getSeconds()<8){if(Notification.permission==='granted')new Notification('Purrfect Savings 🐾',{body:'A tiny reminder: put a little money in your savings jar today. You’ve got this!'});toast('Meow! Time to save a little money. 💜')}}
+async function saveReminder(){
+ localStorage.setItem('purr_time',$('reminderTime').value);localStorage.setItem('purr_on',$('reminderOn').checked?'1':'0');
+ if(window.AndroidReminder){
+   if($('reminderOn').checked){
+     const ok=window.AndroidReminder.scheduleDaily($('reminderTime').value);
+     if(ok){$('reminderStatus').textContent='Daily Android notification scheduled for '+$('reminderTime').value+'. It can remind you even when the app is closed.';toast('Your daily reminder is set! 🐾')}
+     else{$('reminderStatus').textContent='Please allow notification and alarm permissions in Android settings.';toast('Permission needed for reminders.')}
+   }else{window.AndroidReminder.cancelDaily();$('reminderStatus').textContent='Reminder is off.';toast('Reminder turned off.')}
+   return;
+ }
+ if($('reminderOn').checked){
+   if(!('Notification'in window)){ $('reminderStatus').textContent='Notifications are not supported in this browser.';return}
+   let permission=Notification.permission;if(permission!=='granted')permission=await Notification.requestPermission();
+   if(permission!=='granted'){$('reminderOn').checked=false;localStorage.setItem('purr_on','0');$('reminderStatus').textContent='Notifications were not allowed. You can enable them in browser settings.';return}
+   $('reminderStatus').textContent='Daily reminder set for '+$('reminderTime').value+'. Keep this app open for the reminder to appear.';toast('Your daily reminder is set! 🐾')
+ }else{$('reminderStatus').textContent='Reminder is off.';toast('Reminder turned off.')}
+}
+$('enableReminder').onclick=saveReminder;
+$('reminderTime').value=localStorage.getItem('purr_time')||'19:00';
+$('reminderOn').checked=localStorage.getItem('purr_on')==='1';
+drawWheel();render();updatePick();setInterval(checkReminder,5000);
+if($('reminderOn').checked)$('reminderStatus').textContent=window.AndroidReminder?'Daily Android reminder set for '+$('reminderTime').value+'.':'Daily reminder set for '+$('reminderTime').value+'. Keep this app open for the reminder to appear.';
+</script>
+</body></html>
